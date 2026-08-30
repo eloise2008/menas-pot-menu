@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mena's Pot — Menu</title>
+<style>
+  :root{
+    --char:#1b1512;
+    --char-2:#241d19;
+    --gold:#e8a33d;
+    --ember:#d6482b;
+    --green:#5f8b4c;
+    --cream:#f2ede6;
+    --dim:#b8a99a;
+    --line:#3a2e27;
+    --radius:10px;
+    --font:Tahoma, Geneva, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--char);color:var(--cream);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  svg{display:block;width:100%;height:100%;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(27,21,18,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .brand{font-size:22px;font-weight:700;letter-spacing:0.01em;}
+  .brand span{color:var(--gold);}
+  .navlinks{display:flex;gap:26px;list-style:none;}
+  .navlinks a{font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;text-decoration:none;color:var(--dim);transition:color .15s ease;}
+  .navlinks a:hover,.navlinks a:focus-visible{color:var(--gold);}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:6px;width:40px;height:40px;font-size:18px;cursor:pointer;}
+
+  /* HERO */
+  .hero{position:relative;min-height:70vh;display:flex;align-items:center;overflow:hidden;
+    background: radial-gradient(circle at 75% 40%, rgba(232,163,61,0.18) 0%, transparent 55%),
+                radial-gradient(circle at 15% 80%, rgba(95,139,76,0.14) 0%, transparent 50%),
+                var(--char);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:center;width:100%;padding:60px 0;}
+  .eyebrow{font-size:12.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
+  .hero h1{font-weight:700;font-size:clamp(34px,6vw,58px);line-height:1.05;margin-bottom:16px;}
+  .hero h1 .accent{color:var(--gold);}
+  .hero p{color:var(--cream);opacity:0.85;max-width:44ch;font-size:16px;margin-bottom:26px;}
+  .btn{font-size:13px;text-transform:uppercase;letter-spacing:0.04em;padding:13px 26px;border-radius:6px;text-decoration:none;display:inline-block;border:none;cursor:pointer;}
+  .btn-primary{background:var(--gold);color:#1b1512;font-weight:700;}
+  .btn-primary:hover{background:#f2b959;}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+  .hero-art{background:var(--char-2);border:1px solid var(--line);border-radius:16px;padding:30px;}
+
+  /* CATEGORY TABS */
+  .tabs-wrap{position:sticky;top:68px;z-index:40;background:var(--char);border-bottom:1px solid var(--line);}
+  .tabs{display:flex;gap:6px;padding:16px 0;overflow-x:auto;}
+  .tab{font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;background:none;border:1px solid var(--line);color:var(--dim);padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s ease;font-family:var(--font);}
+  .tab:hover{border-color:var(--gold);color:var(--cream);}
+  .tab.active{background:var(--gold);border-color:var(--gold);color:#1b1512;font-weight:700;}
+
+  /* MENU SECTIONS */
+  main{padding:56px 0 90px;}
+  .menu-section{display:none;}
+  .menu-section.active{display:block;}
+  .section-head{margin-bottom:32px;}
+  .section-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;}
+  .section-head p{color:var(--dim);font-size:14px;margin-top:6px;}
+
+  .menu-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+
+  .item{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--char-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;transition:border-color .15s ease, transform .15s ease;}
+  .item:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .item-img{width:96px;height:96px;border-radius:8px;overflow:hidden;background:var(--char);}
+  .item-img svg{transition:transform .35s ease;}
+  .item:hover .item-img svg{transform:scale(1.1);}
+  .item-body{min-width:0;}
+  .item-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .item-top h3{font-size:18px;font-weight:700;}
+  .price{font-size:15px;color:var(--gold);white-space:nowrap;font-weight:700;}
+  .desc{color:var(--dim);font-size:13.5px;margin-top:6px;line-height:1.5;}
+  .tags{margin-top:8px;display:flex;gap:6px;}
+  .tag{font-size:10px;text-transform:uppercase;letter-spacing:0.04em;padding:3px 8px;border-radius:4px;}
+  .tag.spicy{background:rgba(214,72,43,0.18);color:var(--ember);}
+  .tag.veg{background:rgba(95,139,76,0.2);color:var(--green);}
+
+  .featured{grid-template-columns:1fr;}
+  .featured .item-img{width:100%;height:220px;}
+
+  footer{border-top:1px solid var(--line);padding:48px 0;text-align:center;}
+  footer p{font-size:12px;color:var(--dim);}
+
+  @media(min-width:640px){
+    .menu-grid{grid-template-columns:1fr 1fr;}
+    .featured{grid-column:1/-1;grid-template-columns:1.1fr 1fr;align-items:stretch;}
+    .featured .item-img{height:auto;}
+  }
+  @media(min-width:960px){
+    .navlinks{display:flex;}
+  }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{max-width:320px;margin:0 auto;}
+  }
+  @media(max-width:639px){
+    .navlinks{display:none;}
+    .nav-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">Mena<span>'s</span> Pot</div>
+    <ul class="navlinks">
+      <li><a href="#starters">Small Chops</a></li>
+      <li><a href="#mains">Mains</a></li>
+      <li><a href="#drinks">Drinks</a></li>
+      <li><a href="#desserts">Sweets</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu categories">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Home-style Nigerian cooking</div>
+      <h1>Every pot tells<br><span class="accent">a story.</span></h1>
+      <p>From jollof rice simmered slow to egusi ground fresh — everything at Mena's Pot is cooked the way it's cooked at home.</p>
+      <a href="#starters" class="btn btn-primary">See the menu</a>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Illustration of a cooking pot with steam">
+        <ellipse cx="100" cy="150" rx="70" ry="14" fill="#00000030"/>
+        <path d="M40 90 h120 l-10 55 a10 10 0 0 1-10 8 H60 a10 10 0 0 1-10-8 Z" fill="#3a2e27" stroke="#e8a33d" stroke-width="3"/>
+        <rect x="30" y="82" width="140" height="16" rx="8" fill="#e8a33d"/>
+        <rect x="10" y="86" width="24" height="8" rx="4" fill="#e8a33d"/>
+        <rect x="166" y="86" width="24" height="8" rx="4" fill="#e8a33d"/>
+        <ellipse cx="100" cy="98" rx="70" ry="10" fill="#d6482b"/>
+        <path d="M75 70 q-6 -14 4 -24" stroke="#b8a99a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <path d="M100 66 q-6 -16 4 -28" stroke="#b8a99a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <path d="M125 70 q-6 -14 4 -24" stroke="#b8a99a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-target="starters">Small Chops</button>
+      <button class="tab" data-target="mains">Mains</button>
+      <button class="tab" data-target="drinks">Drinks</button>
+      <button class="tab" data-target="desserts">Sweets</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="menu-section active" id="starters">
+    <div class="section-head">
+      <h2>Small Chops</h2>
+      <p>To start, while the mains are still cooking</p>
+    </div>
+    <div class="menu-grid">
+      <article class="item featured">
+        <div class="item-img">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="#241d19"/>
+            <circle cx="40" cy="45" r="16" fill="#e8a33d"/>
+            <circle cx="68" cy="38" r="14" fill="#d6a83d"/>
+            <circle cx="75" cy="65" r="15" fill="#e8a33d"/>
+            <circle cx="48" cy="72" r="13" fill="#d6a83d"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Puff-Puff</h3><span class="price">₦1,200</span></div>
+          <p class="desc">Soft, golden fried dough balls, lightly sweetened — best eaten hot.</p>
+          <div class="tags"><span class="tag veg">Veg</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <path d="M25 60 Q50 30 75 60 Q60 78 50 78 Q40 78 25 60 Z" fill="#c9963d"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Meat Pie</h3><span class="price">₦1,500</span></div>
+          <p class="desc">Flaky pastry filled with seasoned minced meat, carrots and potato.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <circle cx="40" cy="45" r="15" fill="#b8863a"/>
+            <circle cx="62" cy="55" r="16" fill="#a9782f"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Akara</h3><span class="price">₦900</span></div>
+          <p class="desc">Deep-fried bean cakes, crisp outside, soft inside, pepper-spiced.</p>
+          <div class="tags"><span class="tag spicy">Spicy</span><span class="tag veg">Veg</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <rect x="35" y="30" width="8" height="40" rx="3" fill="#5a3a26"/>
+            <rect x="48" y="30" width="8" height="40" rx="3" fill="#6b4530"/>
+            <rect x="61" y="30" width="8" height="40" rx="3" fill="#5a3a26"/>
+            <circle cx="39" cy="30" r="4" fill="#d6482b"/>
+            <circle cx="52" cy="28" r="4" fill="#d6482b"/>
+            <circle cx="65" cy="30" r="4" fill="#d6482b"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Suya Skewers</h3><span class="price">₦2,000</span></div>
+          <p class="desc">Char-grilled beef skewers coated in spiced suya pepper mix (yaji).</p>
+          <div class="tags"><span class="tag spicy">Spicy</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="menu-section" id="mains">
+    <div class="section-head">
+      <h2>Mains</h2>
+      <p>The heart of the pot</p>
+    </div>
+    <div class="menu-grid">
+      <article class="item featured">
+        <div class="item-img">
+          <svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#241d19"/>
+            <ellipse cx="100" cy="90" rx="70" ry="30" fill="#d6482b"/>
+            <ellipse cx="100" cy="82" rx="65" ry="24" fill="#e8683f"/>
+            <circle cx="75" cy="75" r="6" fill="#5f8b4c"/>
+            <circle cx="110" cy="70" r="6" fill="#5f8b4c"/>
+            <circle cx="130" cy="82" r="7" fill="#c94a2a"/>
+            <ellipse cx="60" cy="55" rx="20" ry="12" fill="#c9963d"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Jollof Rice &amp; Grilled Chicken</h3><span class="price">₦4,500</span></div>
+          <p class="desc">Smoky party-style jollof rice, slow-grilled chicken, fried plantain on the side.</p>
+          <div class="tags"><span class="tag spicy">Spicy</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <ellipse cx="50" cy="60" rx="34" ry="20" fill="#5f8b4c"/>
+            <circle cx="50" cy="40" r="16" fill="#f2ede6"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Egusi Soup &amp; Pounded Yam</h3><span class="price">₦4,200</span></div>
+          <p class="desc">Ground melon-seed soup with spinach and assorted meat, served with pounded yam.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <ellipse cx="50" cy="58" rx="34" ry="20" fill="#3f6b34"/>
+            <circle cx="50" cy="38" r="15" fill="#f2ede6"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Efo Riro &amp; Semo</h3><span class="price">₦4,000</span></div>
+          <p class="desc">Rich vegetable soup with peppers and smoked fish, served with semo.</p>
+          <div class="tags"><span class="tag spicy">Spicy</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <ellipse cx="50" cy="60" rx="32" ry="18" fill="#d6482b"/>
+            <circle cx="42" cy="52" r="9" fill="#8a5a3a"/>
+            <circle cx="60" cy="55" r="8" fill="#8a5a3a"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Peppered Goat Meat</h3><span class="price">₦3,800</span></div>
+          <p class="desc">Tender goat meat simmered in a fiery pepper sauce with onions and bell peppers.</p>
+          <div class="tags"><span class="tag spicy">Spicy</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="menu-section" id="drinks">
+    <div class="section-head">
+      <h2>Drinks</h2>
+      <p>To cool things down</p>
+    </div>
+    <div class="menu-grid">
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <path d="M38 30 h24 l-4 45 a10 10 0 0 1-16 0 Z" fill="#8a1f2b"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Zobo</h3><span class="price">₦800</span></div>
+          <p class="desc">Chilled hibiscus drink, spiced with ginger and pineapple.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <path d="M38 30 h24 l-4 45 a10 10 0 0 1-16 0 Z" fill="#c94a2a"/>
+            <circle cx="50" cy="35" r="5" fill="#5f8b4c"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Chapman</h3><span class="price">₦1,000</span></div>
+          <p class="desc">Classic Nigerian fruit cocktail, served over ice with a cucumber slice.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <path d="M38 30 h24 l-4 45 a10 10 0 0 1-16 0 Z" fill="#e8a33d"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Fresh Ginger Juice</h3><span class="price">₦700</span></div>
+          <p class="desc">Cold-pressed ginger, a little pineapple, a little heat.</p>
+          <div class="tags"><span class="tag spicy">Spicy</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="menu-section" id="desserts">
+    <div class="section-head">
+      <h2>Sweets</h2>
+      <p>End on something sweet</p>
+    </div>
+    <div class="menu-grid">
+      <article class="item featured">
+        <div class="item-img">
+          <svg viewBox="0 0 200 140"><rect width="200" height="140" fill="#241d19"/>
+            <path d="M60 55 l8 30 M75 50 l6 35 M90 52 l8 32 M105 50 l6 35 M120 55 l8 30" stroke="#e8a33d" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Chin Chin</h3><span class="price">₦900</span></div>
+          <p class="desc">Crunchy, lightly sweet fried pastry bites — a bag to share, if you can.</p>
+          <div class="tags"><span class="tag veg">Veg</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <rect x="30" y="35" width="40" height="30" rx="6" fill="#c9963d"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Coconut Candy</h3><span class="price">₦600</span></div>
+          <p class="desc">Chewy coconut and sugar bites, toasted golden brown.</p>
+          <div class="tags"><span class="tag veg">Veg</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#241d19"/>
+            <ellipse cx="42" cy="45" rx="14" ry="8" fill="#e8a33d" transform="rotate(-20 42 45)"/>
+            <ellipse cx="60" cy="55" rx="14" ry="8" fill="#d6902f" transform="rotate(15 60 55)"/>
+          </svg>
+        </div>
+        <div class="item-body">
+          <div class="item-top"><h3>Dodo (Fried Plantain)</h3><span class="price">₦700</span></div>
+          <p class="desc">Sweet ripe plantain, fried until caramelised at the edges.</p>
+          <div class="tags"><span class="tag veg">Veg</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="wrap">MENA'S POT — MENU AND PRICES SUBJECT TO CHANGE — EDIT FREELY</p>
+</footer>
+
+<script>
+  var tabs = document.querySelectorAll('.tab');
+  var sections = document.querySelectorAll('.menu-section');
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.getAttribute('data-target');
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      sections.forEach(function(s){ s.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  var navToggle = document.getElementById('navToggle');
+  if (navToggle) {
+    navToggle.addEventListener('click', function(){
+      document.getElementById('tabs').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+</script>
+
+</body>
+</html>
